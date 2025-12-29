@@ -1,0 +1,19 @@
+name: litegraph_dart
+description: A Dart/Flutter port of litegraph.js - visual node-based programming framework with execution engine
+version: 0.1.0
+homepage: https://github.com/user/litegraph_dart
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  collection: ^1.18.0
+  uuid: ^4.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0

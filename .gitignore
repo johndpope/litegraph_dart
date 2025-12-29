@@ -1,0 +1,24 @@
+# Dart/Flutter
+.dart_tool/
+.packages
+build/
+*.iml
+.metadata
+
+# IDE
+.idea/
+*.swp
+.vscode/
+
+# macOS
+.DS_Store
+
+# Pubspec lock for libraries (keep for apps)
+# pubspec.lock
+
+# Generated files
+*.g.dart
+*.freezed.dart
+
+# Coverage
+coverage/
