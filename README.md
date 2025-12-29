@@ -18,6 +18,7 @@ A Dart/Flutter port of [litegraph.js](https://github.com/jagenjo/litegraph.js) -
 - **Subgraphs**: Nested graph composition
 - **History**: Undo/Redo support
 - **Clipboard**: Copy/Paste operations
+- **ComfyUI Example**: Stable Diffusion workflow editor demo
 
 ## Installation
 
@@ -229,6 +230,24 @@ LiteGraphCanvas(
 | Types | Dynamic | Strongly typed |
 | Events | Callbacks | Callbacks + Streams |
 | Serialization | JSON | JSON (compatible) |
+
+## Examples
+
+The `example/` directory contains two demos:
+
+1. **Basic Example** - Simple math operations with built-in nodes
+2. **ComfyUI Style** - A Stable Diffusion workflow editor demonstrating:
+   - ComfyUI-style nodes (Checkpoint Loader, KSampler, VAE Decode, etc.)
+   - Typed slot connections with colors
+   - Node search panel
+   - Properties panel for editing node values
+   - Dark theme matching ComfyUI aesthetic
+
+Run the examples:
+```bash
+cd example
+flutter run
+```
 
 ## Contributing
 

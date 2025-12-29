@@ -91,6 +91,17 @@ class LiteGraphRegistry {
   /// Get node description
   String? getNodeDescription(String type) => _nodeDescriptions[type];
 
+  /// Get node type info as a map
+  Map<String, dynamic>? getNodeTypeInfo(String type) {
+    if (!hasNodeType(type)) return null;
+    return {
+      'type': type,
+      'title': _nodeTitles[type] ?? type.split('/').last,
+      'description': _nodeDescriptions[type],
+      'category': type.contains('/') ? type.split('/').first : 'other',
+    };
+  }
+
   /// Get types in a category
   List<String> getNodeTypesInCategory(String category) =>
       _nodeTypesByCategory[category]?.toList() ?? [];

@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:litegraph_dart/litegraph_dart.dart';
+import 'comfyui/comfy_example.dart';
+import 'comfyui/comfy_nodes.dart';
 
 void main() {
   // Register all built-in nodes
   registerAllNodes();
+  // Register ComfyUI nodes
+  registerComfyNodes();
 
   runApp(const LiteGraphExample());
 }
@@ -15,22 +19,165 @@ class LiteGraphExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'LiteGraph.dart Demo',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: const Color(0xFF1A1A1A),
+        colorScheme: const ColorScheme.dark(
+          primary: Colors.blue,
+          secondary: Colors.blueAccent,
+        ),
       ),
-      home: const GraphEditorScreen(),
+      home: const ExampleSelector(),
     );
   }
 }
 
-class GraphEditorScreen extends StatefulWidget {
-  const GraphEditorScreen({super.key});
+/// Screen to select between different examples
+class ExampleSelector extends StatelessWidget {
+  const ExampleSelector({super.key});
 
   @override
-  State<GraphEditorScreen> createState() => _GraphEditorScreenState();
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              'LiteGraph.dart',
+              style: TextStyle(
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Visual Node-Based Programming Framework',
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.white54,
+              ),
+            ),
+            const SizedBox(height: 48),
+            _ExampleCard(
+              title: 'Basic Example',
+              description: 'Simple math operations with built-in nodes',
+              icon: Icons.calculate,
+              color: Colors.blue,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const BasicGraphExample(),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 16),
+            _ExampleCard(
+              title: 'ComfyUI Style',
+              description: 'Stable Diffusion workflow editor',
+              icon: Icons.auto_awesome,
+              color: Colors.purple,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const ComfyUIExample(),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
-class _GraphEditorScreenState extends State<GraphEditorScreen> {
+class _ExampleCard extends StatelessWidget {
+  const _ExampleCard({
+    required this.title,
+    required this.description,
+    required this.icon,
+    required this.color,
+    required this.onTap,
+  });
+
+  final String title;
+  final String description;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: 300,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: const Color(0xFF2D2D2D),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: color.withValues(alpha: 0.3)),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(icon, color: color),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      description,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Colors.white54,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.arrow_forward_ios, color: color, size: 16),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Basic graph example with math operations
+class BasicGraphExample extends StatefulWidget {
+  const BasicGraphExample({super.key});
+
+  @override
+  State<BasicGraphExample> createState() => _BasicGraphExampleState();
+}
+
+class _BasicGraphExampleState extends State<BasicGraphExample> {
   late LGGraph graph;
   late LGHistory history;
   late LGClipboard clipboard;
@@ -97,7 +244,7 @@ class _GraphEditorScreenState extends State<GraphEditorScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('LiteGraph.dart Demo'),
+        title: const Text('LiteGraph.dart - Basic Example'),
         backgroundColor: const Color(0xFF2D2D2D),
         actions: [
           // Undo/Redo
