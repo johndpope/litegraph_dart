@@ -11,6 +11,8 @@ dependencies:
     sdk: flutter
   litegraph_dart:
     path: ../
+  xyflow_flutter:
+    path: /Users/johndpope/Documents/GitHub/xyflow/packages/xyflow_flutter
 
 dev_dependencies:
   flutter_test:

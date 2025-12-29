@@ -239,6 +239,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "15.0.2"
+  xyflow_flutter:
+    dependency: "direct main"
+    description:
+      path: "/Users/johndpope/Documents/GitHub/xyflow/packages/xyflow_flutter"
+      relative: false
+    source: path
+    version: "0.1.0"
 sdks:
   dart: ">=3.8.0-0 <4.0.0"
   flutter: ">=3.18.0-18.0.pre.54"

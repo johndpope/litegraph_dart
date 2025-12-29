@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:litegraph_dart/litegraph_dart.dart';
 import 'comfyui/comfy_example.dart';
 import 'comfyui/comfy_nodes.dart';
+import 'comfyui/comfy_xyflow_example.dart';
 
 void main() {
   // Register all built-in nodes
@@ -77,7 +78,7 @@ class ExampleSelector extends StatelessWidget {
             const SizedBox(height: 16),
             _ExampleCard(
               title: 'ComfyUI Style',
-              description: 'Stable Diffusion workflow editor',
+              description: 'Stable Diffusion workflow (LiteGraph)',
               icon: Icons.auto_awesome,
               color: Colors.purple,
               onTap: () {
@@ -85,6 +86,21 @@ class ExampleSelector extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (_) => const ComfyUIExample(),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 16),
+            _ExampleCard(
+              title: 'ComfyUI (XYFlow)',
+              description: 'Polished SD workflow with XYFlow',
+              icon: Icons.brush,
+              color: Colors.orange,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const ComfyXYFlowExample(),
                   ),
                 );
               },
